@@ -57,14 +57,21 @@ public class Test1 {
 
     @Listener
     public void onRegisterCommands(final RegisterCommandEvent<Command.Parameterized> event) {
-        // Register a simple command
-        // When possible, all commands should be registered within a command register event
-        final Parameter.Value<String> nameParam = Parameter.string().key("name").build();
-        event.register(this.container, Command.builder().addParameter(nameParam).permission("test1.command.greet").executor(ctx -> {
-            final String name = ctx.requireOne(nameParam);
-            ctx.sendMessage(Identity.nil(), LinearComponents.linear(NamedTextColor.AQUA, Component.text("Hello "), Component.text(name, Style.style(TextDecoration.BOLD)), Component.text("!")));
+    event.register(this.container, Command.builder().permission("test1.comand.ping").executor(ctx -> {
+        ctx.sendMessage(Identity.nil(), Component.text("Pong!", NamedTextColor.AQUA));
+        return CommandResult.success();
+    }).build(),"ping");
 
+
+        event.register(this.container, Command.builder().permission("test1.command.bonjour").executor(ctx -> {
+            ctx.sendMessage(Identity.nil(), Component.text("Bonjour!", NamedTextColor.DARK_RED));
             return CommandResult.success();
-        }).build(), "don", "wave");
+        }).build(), "bonjour");
+
+    event.register(this.container, Command.builder().permission("test1.command.serveur").executor(ctx -> {
+        ctx.sendMessage(Identity.nil(), Component.text("Bienvenue Sur le serveur!", NamedTextColor.YELLOW));
+        return CommandResult.success();
+    }) .build(), "serveur");
+
     }
 }
