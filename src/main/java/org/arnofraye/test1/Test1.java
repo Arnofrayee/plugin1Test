@@ -19,6 +19,7 @@ import org.spongepowered.api.event.lifecycle.StartingEngineEvent;
 import org.spongepowered.api.event.lifecycle.StoppingEngineEvent;
 import org.spongepowered.plugin.PluginContainer;
 import org.spongepowered.plugin.builtin.jvm.Plugin;
+import org.arnofraye.test1.commands.PingCommand;
 
 /**
  * The main class of your Sponge plugin.
@@ -54,24 +55,9 @@ public class Test1 {
         // Any tear down per-game instance. This can run multiple times when
         // using the integrated (singleplayer) server.
     }
-
     @Listener
     public void onRegisterCommands(final RegisterCommandEvent<Command.Parameterized> event) {
-    event.register(this.container, Command.builder().permission("test1.comand.ping").executor(ctx -> {
-        ctx.sendMessage(Identity.nil(), Component.text("Pong!", NamedTextColor.AQUA));
-        return CommandResult.success();
-    }).build(),"ping");
-
-
-        event.register(this.container, Command.builder().permission("test1.command.bonjour").executor(ctx -> {
-            ctx.sendMessage(Identity.nil(), Component.text("Bonjour!", NamedTextColor.DARK_RED));
-            return CommandResult.success();
-        }).build(), "bonjour");
-
-    event.register(this.container, Command.builder().permission("test1.command.serveur").executor(ctx -> {
-        ctx.sendMessage(Identity.nil(), Component.text("Bienvenue Sur le serveur!", NamedTextColor.YELLOW));
-        return CommandResult.success();
-    }) .build(), "serveur");
-
+        event.register(this.container,PingCommand.build(), "test1.commanping");
     }
+
 }
